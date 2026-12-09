@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-093901-F162-FernauRystsovShortestResetPrefix",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a DFA $A_i=(Q_i,\\Sigma,\\delta_i)$ and a subset $S\\subseteq Q_i$, a word $w\\in\\Sigma^*$ synchronizes $S$ if $\\delta_i(S,w)=\\{\\delta_i(q,w):q\\in S\\}$ is a singleton. A reset word for $A_i$ synchronizes the full state set $Q_i$. In the direct product $A_1\\times A_2$, each letter acts on both coordinates and the full state set is $Q_1\\times Q_2$.\n\nFor every such ordered pair of synchronizable DFAs, can one choose words $u,v\\in\\Sigma^*$ such that $u$ is a shortest reset word for $A_1$, $v$ is a shortest word synchronizing $\\delta_2(Q_2,u)$ in $A_2$, and $uv$ is a shortest reset word for $A_1\\times A_2$?",
+          "title": "Can a shortest reset of a DFA direct product always start with a shortest reset of the first factor?",
+          "value": "The question asks whether a shortest direct-product reset can be found by selecting a shortest first-factor reset and then optimizing the remaining synchronization of the second factor. A globally shortest product reset with that prefix automatically has a shortest such suffix."
+        },
+        "zh": {
+          "statement": "对于确定性有限自动机 $A_i=(Q_i,\\Sigma,\\delta_i)$ 及状态子集 $S\\subseteq Q_i$，若 $\\delta_i(S,w)=\\{\\delta_i(q,w):q\\in S\\}$ 为单点集，则称词 $w\\in\\Sigma^*$ 同步 $S$。若一个词同步整个状态集 $Q_i$，则称它为 $A_i$ 的同步词。直积 $A_1\\times A_2$ 的状态集为 $Q_1\\times Q_2$，每个字母同时作用于两个坐标。\n\n对每一对满足假设的可同步自动机 $A_1,A_2$，能否选取词 $u,v\\in\\Sigma^*$，使得 $u$ 是 $A_1$ 的最短同步词，$v$ 是在 $A_2$ 中同步状态子集 $\\delta_2(Q_2,u)$ 的最短词，且拼接词 $uv$ 是 $A_1\\times A_2$ 的最短同步词？",
+          "title": "DFA 直积的最短同步词是否总能以第一因子的最短同步词开头？",
+          "value": "先选第一因子的一个最短同步词，再为第二因子剩下的状态子集求最短同步词。本题考察这一策略能否总是达到直积的最短长度。若带该前缀的直积同步词已达到全局最短，其后缀也必定在第二步达到最短。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Henning Fernau",
+          "Igor Rystsov"
+        ],
+        "locator": "§7, printed p. 19, fourth bullet, “Can we always rely on first synchronizing … optimally”.",
+        "path": "README.md",
+        "prior_credit": "Fernau and Rystsov pose the question and prove the concatenation lemma and general bounds in §3. TrureTuring issue #33847 records the global optimal-length interpretation. The cited TrureTuring Lean theorem refutes this assertion with a three-state first factor, a four-state second factor, and a common two-letter alphabet.",
+        "revision": "6f3772f721fbe1499a10cf1687cbe9e9ed49824a",
+        "sha256": "13f7398e5b2eee4c1c588f20529856824ef3c1797f04cb995b39a499d47b2116"
+      },
+      "state": "preparing",
+      "target_digest": "77e24e274d5333dc5e3208f23360bfcdbf1107ec1b3d932d69c379d701954b17"
+    }
+  }
 }
