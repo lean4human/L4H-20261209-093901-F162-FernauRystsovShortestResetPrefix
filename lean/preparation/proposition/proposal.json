@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The two complete deterministic automata share an arbitrary finite nonempty input alphabet $\\Sigma$. Both state sets are finite and nonempty",
+      "id": "automata-domain",
+      "lean_fragment": "∀ k m n : ℕ, 0 < k → 0 < m → 0 < n →\n    ∀ (A : DFA (Fin k) (Fin m)) (B : DFA (Fin k) (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a DFA $A_i=(Q_i,\\Sigma,\\delta_i)$ and a subset $S\\subseteq Q_i$, a word $w\\in\\Sigma^*$ synchronizes $S$ if $\\delta_i(S,w)=\\{\\delta_i(q,w):q\\in S\\}$ is a singleton. A reset word for $A_i$ synchronizes the full state set $Q_i$.",
+      "id": "singleton-reset",
+      "lean_fragment": "∀ p q, A.evalFrom p w = A.evalFrom q w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and each automaton has a reset word. All minima range over finite words, including the empty word.",
+      "id": "synchronizability-premises",
+      "lean_fragment": "(∃ r, FernauRystsovResetPrefixTarget.Resets A r) → (∃ r, FernauRystsovResetPrefixTarget.Resets B r) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the direct product $A_1\\times A_2$, each letter acts on both coordinates and the full state set is $Q_1\\times Q_2$.",
+      "id": "direct-product",
+      "lean_fragment": "FernauRystsovResetPrefixTarget.IsShortestReset (A.inter B) (u ++ v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such ordered pair of synchronizable DFAs, can one choose words $u,v\\in\\Sigma^*$ such that $u$ is a shortest reset word for $A_1$",
+      "id": "shortest-first-prefix",
+      "lean_fragment": "∃ u v : List (Fin k), FernauRystsovResetPrefixTarget.IsShortestReset A u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$v$ is a shortest word synchronizing $\\delta_2(Q_2,u)$ in $A_2$",
+      "id": "shortest-residual-suffix",
+      "lean_fragment": "FernauRystsovResetPrefixTarget.IsShortestReset A u ∧ FernauRystsovResetPrefixTarget.IsShortestReset (A.inter B) (u ++ v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The product minimum ranges over all product reset words.",
+      "id": "global-product-minimum",
+      "lean_fragment": "FernauRystsovResetPrefixTarget.Resets A w ∧ ∀ x, FernauRystsovResetPrefixTarget.Resets A x → w.length ≤ x.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Henning Fernau and Igor Rystsov, Shortest Synchronizing Words on Product Automata, arXiv:2611.09136v1 (2026). §7, printed p. 19, fourth bullet, “Can we always rely on first synchronizing … optimally”.",
+      "id": "source-and-direction",
+      "lean_fragment": "/-- Fernau–Rystsov, §7, fourth bullet, on a shortest prefix for the first factor. -/\ndef wishpool_target_prop : Prop :=",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6f3772f721fbe1499a10cf1687cbe9e9ed49824a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target reduces the staged question to the existence of a shortest product reset with a shortest first-factor prefix. A binary pair with three and four states refutes it.",
+      "credit": "Henning Fernau and Igor Rystsov ask the question in arXiv:2611.09136v1, §7 p. 19, fourth bullet. They establish the concatenation lemma and threshold bounds in §3. TrureTuring gives the pinned formal refutation.",
+      "motivation": "A shortest first-factor reset can already shrink the second state set. The question asks whether this partial progress can always be used to reach the unrestricted product threshold.",
+      "statement": "For a DFA $A_i=(Q_i,\\Sigma,\\delta_i)$ and a subset $S\\subseteq Q_i$, a word $w\\in\\Sigma^*$ synchronizes $S$ if $\\delta_i(S,w)=\\{\\delta_i(q,w):q\\in S\\}$ is a singleton. A reset word for $A_i$ synchronizes the full state set $Q_i$. In the direct product $A_1\\times A_2$, each letter acts on both coordinates and the full state set is $Q_1\\times Q_2$.\n\nFor every such ordered pair of synchronizable DFAs, can one choose words $u,v\\in\\Sigma^*$ such that $u$ is a shortest reset word for $A_1$, $v$ is a shortest word synchronizing $\\delta_2(Q_2,u)$ in $A_2$, and $uv$ is a shortest reset word for $A_1\\times A_2$?",
+      "title": "Can a shortest reset of a DFA direct product always start with a shortest reset of the first factor?"
+    },
+    "zh": {
+      "contribution": "冻结目标要求一个最短直积同步词有最短的第一因子同步前缀。固定 Lean 证明用一对共用二字母表、各有三和四个状态的自动机给出反例。",
+      "credit": "Henning Fernau 与 Igor Rystsov 在 arXiv:2611.09136v1 第 19 页 §7 第四条提出此问，并在 §3 给出串接引理和阈值界。固定的 TrureTuring 声明给出形式化否证。",
+      "motivation": "第一因子的最短同步词可能已缩小第二因子的状态像。本题考察能否利用这部分同步进展，总是达到直积的全局最短长度。",
+      "statement": "对于确定性有限自动机 $A_i=(Q_i,\\Sigma,\\delta_i)$ 及状态子集 $S\\subseteq Q_i$，若 $\\delta_i(S,w)=\\{\\delta_i(q,w):q\\in S\\}$ 为单点集，则称词 $w\\in\\Sigma^*$ 同步 $S$。若一个词同步整个状态集 $Q_i$，则称它为 $A_i$ 的同步词。直积 $A_1\\times A_2$ 的状态集为 $Q_1\\times Q_2$，每个字母同时作用于两个坐标。\n\n对每一对满足假设的可同步自动机 $A_1,A_2$，能否选取词 $u,v\\in\\Sigma^*$，使得 $u$ 是 $A_1$ 的最短同步词，$v$ 是在 $A_2$ 中同步状态子集 $\\delta_2(Q_2,u)$ 的最短词，且拼接词 $uv$ 是 $A_1\\times A_2$ 的最短同步词？",
+      "title": "DFA 直积的最短同步词是否总能以第一因子的最短同步词开头？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-093901-F162-FernauRystsovShortestResetPrefix",
+  "review_scope": {
+    "boundary_cases": "A unary alphabet is allowed. A singleton factor can have the empty word as its optimum. The suffix can be empty when the first-factor optimum already resets both factors.",
+    "correspondence": {
+      "conclusion": "There are words u and v such that u is a shortest first-factor reset and uv is a globally shortest product reset. This ensures that v is a shortest reset of the second-factor image after u.",
+      "correspondence": "Finite relabeling preserves evaluation and length. Pairwise agreement is equivalent to singleton image on an inhabited state set. Once u resets A, uv resets the full product exactly when v resets the residual second-factor image. Any shorter residual reset yields a shorter product word.",
+      "definitions": "Section 2, p. 3 defines the complete DFA transitions, word and subset action, singleton-image reset, shortest reset lengths, and the shared-letter direct product.",
+      "hypotheses": "The domain consists of two complete DFA with a common finite nonempty alphabet and finite state sets, each having a reset. Inhabited state sets follow from the singleton-image reset hypothesis.",
+      "reviewer": "site-review-cWfJQWgbubgQCAqFo5nCcs2bPTUnoC9Vx-CeJxdO_eg",
+      "scope": "The positive target formalizes bullet four under the global-optimal-length interpretation recorded in TrureTuring issue #33847. The distinct endpoint, interval-attainment, and Mealy questions have separate conclusions.",
+      "source_statement": "Section 7 of arXiv:2611.09136v1, p. 19, bullet four asks whether one can choose a suitable shortest first-factor reset and then synchronize the second-factor image. It refers to the upper-bound construction for the shortest product length in Proposition 7."
+    },
+    "dependencies": "The correspondence uses the paper’s §2, Lemmas 5–6, Proposition 7, and §7 bullet four. Target imports Mathlib.Computability.DFA. The disproof separately imports TrureTuring at 837f9c718ae0607cf45876459311ba4677717d22.",
+    "domains": "The shared alphabet and the two state sets are represented by Fin k, Fin m, and Fin n with positive sizes. Words are arbitrary finite lists.",
+    "nonvacuity": "Concatenating any two factor resets gives a product reset with finite length. A second-factor reset also supplies a feasible suffix. Both hypotheses hold in the binary counterexample.",
+    "preparer": "site-publication-6f3772f721fbe1499a10cf1687cbe9e9ed49824a",
+    "reviewer": "site-review-cWfJQWgbubgQCAqFo5nCcs2bPTUnoC9Vx-CeJxdO_eg",
+    "source_sha256": "13f7398e5b2eee4c1c588f20529856824ef3c1797f04cb995b39a499d47b2116",
+    "target_digest": "77e24e274d5333dc5e3208f23360bfcdbf1107ec1b3d932d69c379d701954b17"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Henning Fernau",
+      "Igor Rystsov"
+    ],
+    "locator": "§7, printed p. 19, fourth bullet, “Can we always rely on first synchronizing … optimally”.",
+    "path": "README.md",
+    "prior_credit": "Fernau and Rystsov pose the question and prove the concatenation lemma and general bounds in §3. TrureTuring issue #33847 records the global optimal-length interpretation. The cited TrureTuring Lean theorem refutes this assertion with a three-state first factor, a four-state second factor, and a common two-letter alphabet.",
+    "revision": "6f3772f721fbe1499a10cf1687cbe9e9ed49824a",
+    "sha256": "13f7398e5b2eee4c1c588f20529856824ef3c1797f04cb995b39a499d47b2116"
+  },
+  "source_digest": "13f7398e5b2eee4c1c588f20529856824ef3c1797f04cb995b39a499d47b2116",
+  "sources": {
+    "README.md": {
+      "sha256": "13f7398e5b2eee4c1c588f20529856824ef3c1797f04cb995b39a499d47b2116"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Computability.DFA\n\n\n/-- A reset word sends all states to the same state. -/\ndef FernauRystsovResetPrefixTarget.Resets {α σ : Type*} (A : DFA α σ) (w : List α) : Prop :=\n  ∀ p q, A.evalFrom p w = A.evalFrom q w\n\n/-- The word resets the automaton and has minimum length among its reset words. -/\ndef FernauRystsovResetPrefixTarget.IsShortestReset {α σ : Type*} (A : DFA α σ) (w : List α) : Prop :=\n  FernauRystsovResetPrefixTarget.Resets A w ∧ ∀ x, FernauRystsovResetPrefixTarget.Resets A x → w.length ≤ x.length\n\n\n\n/-- Fernau–Rystsov, §7, fourth bullet, on a shortest prefix for the first factor. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k m n : ℕ, 0 < k → 0 < m → 0 < n →\n    ∀ (A : DFA (Fin k) (Fin m)) (B : DFA (Fin k) (Fin n)),\n      (∃ r, FernauRystsovResetPrefixTarget.Resets A r) → (∃ r, FernauRystsovResetPrefixTarget.Resets B r) →\n      ∃ u v : List (Fin k), FernauRystsovResetPrefixTarget.IsShortestReset A u ∧ FernauRystsovResetPrefixTarget.IsShortestReset (A.inter B) (u ++ v)\n",
+    "state": "preparing",
+    "target_digest": "77e24e274d5333dc5e3208f23360bfcdbf1107ec1b3d932d69c379d701954b17"
+  },
+  "target_id": "proposition"
+}

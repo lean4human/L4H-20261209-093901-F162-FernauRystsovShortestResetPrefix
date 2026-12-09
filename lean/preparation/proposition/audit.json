@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Unary alphabets and singleton states are included. Empty state sets cannot admit the singleton-image reset required in the paper.",
+      "clause": "automata-domain",
+      "conclusion": "The prefix assertion applies to every admissible ordered pair, with A designated as the first factor.",
+      "definitions": "A DFA supplies a total transition. Relabeling letters and states by bijections with Fin types preserves evaluations and word lengths.",
+      "dependencies": "Section 2 defines the complete semiautomata. The pinned upstream lines 106–175 prove invariance under relabeling.",
+      "hypotheses": "Both automata use Fin k as their input type, and the strict positivity conditions inhabit each of the three types.",
+      "nonvacuity": "Singleton factors have empty resets. The binary three-by-four pair gives admissible factors with positive reset thresholds.",
+      "quantifiers": "The target quantifies over every positive size for the alphabet and both state sets, then over every ordered pair of these sizes.",
+      "scope_and_credit": "The complete finite DFA model comes from Fernau and Rystsov. Arbitrary start and acceptance fields in Mathlib do not affect evalFrom.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word acts as the identity and resets a nonempty state set precisely when the set has one element.",
+      "clause": "singleton-reset",
+      "conclusion": "The predicate captures full-state reset of its automaton argument. The residual subset condition follows from the composition of evaluations.",
+      "definitions": "With an inhabited state type, evaluations agree pairwise exactly when the image is a singleton. The evaluation at any state supplies its element.",
+      "dependencies": "Section 2 gives the recursions for word and subset action. Mathlib DFA.evalFrom evaluates from a specified state.",
+      "hypotheses": "Positivity inhabits both factor state types and hence also their Cartesian product.",
+      "nonvacuity": "A constant transition on any letter supplies a reset and witnesses the singleton-image condition.",
+      "quantifiers": "The reset test compares the evaluation of one fixed word from every pair of states in the full state type.",
+      "scope_and_credit": "Fernau and Rystsov use the singleton-image definition. Pairwise evaluation equality realizes it on the inhabited Lean domains.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty word can witness a singleton factor. A nonsynchronizable factor lies outside the finite-optimum question.",
+      "clause": "synchronizability-premises",
+      "conclusion": "Their concatenation resets the direct product, so its global minimum is finite and there is a meaningful optimization question.",
+      "definitions": "The premises express full-state synchronization separately for A and B using the same list alphabet.",
+      "dependencies": "Section 2 defines finite reset thresholds for synchronizable automata. Lemmas 5 and 6 characterize and construct product resets.",
+      "hypotheses": "The two curried implications require both factors to be synchronizable. The witnesses may have different lengths.",
+      "nonvacuity": "The reviewed factors satisfy the two premises with aa and bbb respectively.",
+      "quantifiers": "Each factor has an independent existential reset witness before the assertion demands a prefix and suffix.",
+      "scope_and_credit": "Fernau and Rystsov prove concatenation feasibility in §3. Their fourth bullet concerns the optimal length of a staged reset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one singleton factor the other controls the product minimum. The product accepting set does not affect full-state evaluations.",
+      "clause": "direct-product",
+      "conclusion": "Evaluating a word on the product gives the two factor evaluations, so a product reset resets both factors.",
+      "definitions": "Mathlib DFA.inter uses the Cartesian product of state types with a coordinatewise transition for the shared input type.",
+      "dependencies": "Section 2 defines the shared-letter product and Lemma 5 identifies its reset language as the intersection of the two reset languages.",
+      "hypotheses": "The factors have total transitions and share Fin k. Both projections of the full product state set are surjective by nonemptiness.",
+      "nonvacuity": "Concatenation gives a product reset for every admissible pair. The reviewed binary product has a reset of length four.",
+      "quantifiers": "Each product evaluation starts at an arbitrary pair and supplies the same input letter to both coordinates at each step.",
+      "scope_and_credit": "This is the shared-letter direct product defined by Fernau and Rystsov. Their parallel and sequential products use separate input alphabets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty u is permitted for a singleton first factor, and equal-length alternatives are permitted by the weak comparison.",
+      "clause": "shortest-first-prefix",
+      "conclusion": "The candidate product word starts with a reset of minimum length for the designated first factor.",
+      "definitions": "IsShortestReset A u requires that u resets A and that u.length is at most the length of every reset of A.",
+      "dependencies": "Section 7 bullet four expressly allows picking a most suitable shortest word. IsShortestReset compares against every first-factor reset.",
+      "hypotheses": "The existence of a first-factor reset ensures a natural-number minimum; uniqueness of the minimizing word is unnecessary.",
+      "nonvacuity": "In the reviewed binary example a finite check makes aa the unique minimizing first-factor reset, so its first letter is forced.",
+      "quantifiers": "For each admissible pair the words u and v are chosen existentially, including the choice among tied shortest words u.",
+      "scope_and_credit": "The first-factor role and the existential choice preserve the exact order and choice in the Fernau–Rystsov question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The residual subset is nonempty. The empty suffix resets it exactly when the prefix already resets the second factor.",
+      "clause": "shortest-residual-suffix",
+      "conclusion": "Every shorter reset z of S would make uz a shorter product reset. Cancelling the common prefix length proves the suffix minimum.",
+      "definitions": "If S is the second-factor image after u, then the second-factor image after uv is the action of v on S. The first coordinate is already constant.",
+      "dependencies": "Section 2 defines the subset action. The fixed upstream proof on lines 75–104 proves equivalence between staged minimization and the prefix condition.",
+      "hypotheses": "The equivalence uses that u resets A, both state sets are inhabited, and uv is a globally shortest product reset.",
+      "nonvacuity": "A reset of B also resets every nonempty subset of its states, which supplies a feasible continuation after u.",
+      "quantifiers": "For fixed u the comparison for v ranges over all words that synchronize the image of the full second-factor state set after u.",
+      "scope_and_credit": "Subset synchronization comes from §7 bullet four. The frozen README states the suffix minimum that follows from global product minimality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If both factors have one state, the product threshold is zero and both the prefix and suffix can be empty.",
+      "clause": "global-product-minimum",
+      "conclusion": "The positive target asserts that a staged choice always attains the unrestricted minimum. The pinned theorem proves its negation.",
+      "definitions": "The conjunction requires an actual reset and a lower bound on the lengths of all competitors that are resets.",
+      "dependencies": "The upper-bound construction in Proposition 7 supplies the setting of §7 bullet four. Remark 32 on p. 13 also states the aim of finding a shortest product reset.",
+      "hypotheses": "Both factor resets exist by assumption, so Lemma 6 provides a product reset independently of the optimal-prefix claim.",
+      "nonvacuity": "For the reviewed binary pair the only global minimizer is bbaa of length four. The optimal completion of aa has total length five.",
+      "quantifiers": "Applied to A.inter B, the minimum compares uv with every product reset, including those with different prefixes.",
+      "scope_and_credit": "The global-length interpretation is fixed by the frozen registration and pinned claim. The paper authors pose the staged question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive formulation includes unary alphabets and the zero-length minima admitted by the paper. One binary counterexample refutes the universal assertion.",
+      "clause": "source-and-direction",
+      "conclusion": "wishpool_target_prop is the positive answer. The pinned TrureTuring result has the type of its negation after unfolding the corresponding definitions.",
+      "definitions": "The question uses the first-factor optimum and second-factor subset synchronization in the context of a shortest direct-product reset.",
+      "dependencies": "The title page and p. 19 identify the version and question. The fixed TrureTuring Blueprint links the repository-derived result to that question.",
+      "hypotheses": "The setting is the synchronizable case of Proposition 7 on a common alphabet and complete transitions as in §2.",
+      "nonvacuity": "The disproof has witnesses of sizes three and four over two letters, with true reset hypotheses and a false shortest-prefix conclusion.",
+      "quantifiers": "The word “always” in the fourth bullet gives the universal quantifier over admissible ordered pairs, with a separate existential choice of words.",
+      "scope_and_credit": "Credit for posing the question and proving the bounds goes to Henning Fernau and Igor Rystsov. The pinned formal disproof comes from TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eeae0f7e99dec30072c0990aa9c1bb1068eec941cf4835a4ba8628de3d241004",
+  "repository": "lean4human/L4H-20261209-093901-F162-FernauRystsovShortestResetPrefix",
+  "reviewer_operation": "site-review-cWfJQWgbubgQCAqFo5nCcs2bPTUnoC9Vx-CeJxdO_eg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v1 paper defines complete DFA, word and subset action, singleton-image synchronization, and the shared-letter product in §2. Lemmas 5–6 give feasibility and Proposition 7 gives the upper-bound context of §7 bullet four. The question permits a suitable shortest first-factor word before solving a second-factor subset problem. On the global-optimal-length reading, the frozen README and Lean target agree on the domain, the reset hypotheses, and the existential prefix and suffix. An optimal product word with this prefix has an optimal residual suffix by cancellation of the common prefix length. The target asserts this positive answer, and the pinned TrureTuring result refutes it. The other bullets ask distinct questions.",
+  "source_digest": "13f7398e5b2eee4c1c588f20529856824ef3c1797f04cb995b39a499d47b2116",
+  "target_id": "proposition"
+}

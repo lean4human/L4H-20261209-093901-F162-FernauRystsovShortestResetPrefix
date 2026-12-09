@@ -24,6 +24,30 @@
           "value": "先选第一因子的一个最短同步词，再为第二因子剩下的状态子集求最短同步词。本题考察这一策略能否总是达到直积的最短长度。若带该前缀的直积同步词已达到全局最短，其后缀也必定在第二步达到最短。"
         }
       },
+      "review": {
+        "boundary_cases": "A unary alphabet is allowed. A singleton factor can have the empty word as its optimum. The suffix can be empty when the first-factor optimum already resets both factors.",
+        "correspondence": {
+          "conclusion": "There are words u and v such that u is a shortest first-factor reset and uv is a globally shortest product reset. This ensures that v is a shortest reset of the second-factor image after u.",
+          "correspondence": "Finite relabeling preserves evaluation and length. Pairwise agreement is equivalent to singleton image on an inhabited state set. Once u resets A, uv resets the full product exactly when v resets the residual second-factor image. Any shorter residual reset yields a shorter product word.",
+          "definitions": "Section 2, p. 3 defines the complete DFA transitions, word and subset action, singleton-image reset, shortest reset lengths, and the shared-letter direct product.",
+          "hypotheses": "The domain consists of two complete DFA with a common finite nonempty alphabet and finite state sets, each having a reset. Inhabited state sets follow from the singleton-image reset hypothesis.",
+          "reviewer": "site-review-cWfJQWgbubgQCAqFo5nCcs2bPTUnoC9Vx-CeJxdO_eg",
+          "scope": "The positive target formalizes bullet four under the global-optimal-length interpretation recorded in TrureTuring issue #33847. The distinct endpoint, interval-attainment, and Mealy questions have separate conclusions.",
+          "source_statement": "Section 7 of arXiv:2611.09136v1, p. 19, bullet four asks whether one can choose a suitable shortest first-factor reset and then synchronize the second-factor image. It refers to the upper-bound construction for the shortest product length in Proposition 7."
+        },
+        "dependencies": "The correspondence uses the paper’s §2, Lemmas 5–6, Proposition 7, and §7 bullet four. Target imports Mathlib.Computability.DFA. The disproof separately imports TrureTuring at 837f9c718ae0607cf45876459311ba4677717d22.",
+        "domains": "The shared alphabet and the two state sets are represented by Fin k, Fin m, and Fin n with positive sizes. Words are arbitrary finite lists.",
+        "evidence": {
+          "audit_sha256": "709f58dd3da9d2d80e4b08e8945164165a79722221d470ec0757fb4b0d16e0ad",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eeae0f7e99dec30072c0990aa9c1bb1068eec941cf4835a4ba8628de3d241004"
+        },
+        "nonvacuity": "Concatenating any two factor resets gives a product reset with finite length. A second-factor reset also supplies a feasible suffix. Both hypotheses hold in the binary counterexample.",
+        "preparer": "site-publication-6f3772f721fbe1499a10cf1687cbe9e9ed49824a",
+        "reviewer": "site-review-cWfJQWgbubgQCAqFo5nCcs2bPTUnoC9Vx-CeJxdO_eg",
+        "source_sha256": "13f7398e5b2eee4c1c588f20529856824ef3c1797f04cb995b39a499d47b2116",
+        "target_digest": "77e24e274d5333dc5e3208f23360bfcdbf1107ec1b3d932d69c379d701954b17"
+      },
       "source": {
         "authors": [
           "Henning Fernau",
@@ -35,7 +59,7 @@
         "revision": "6f3772f721fbe1499a10cf1687cbe9e9ed49824a",
         "sha256": "13f7398e5b2eee4c1c588f20529856824ef3c1797f04cb995b39a499d47b2116"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "77e24e274d5333dc5e3208f23360bfcdbf1107ec1b3d932d69c379d701954b17"
     }
   }
